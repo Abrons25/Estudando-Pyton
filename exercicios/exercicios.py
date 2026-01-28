@@ -1,7 +1,7 @@
 class Restaurante:
     def __init__(self, nome, categoria, endereco, capacidade):
-        self.nome = nome
-        self.categoria = categoria
+        self.nome = nome.title()
+        self.categoria = categoria.upper()
         self.endereco = endereco
         self.capacidade = capacidade
         self.ativo = False
@@ -9,7 +9,7 @@ class Restaurante:
     def __str__(self):
         status = "✅ Aberto" if self.ativo else "❌ Fechado"
         return f"{self.nome.ljust(20)} | {self.categoria.ljust(15)} | {status.ljust(10)} | Cap: {str(self.capacidade).ljust(3)} | End: {self.endereco}"
-
+    
     def alternar_estado(self):
         """Muda o estado do restaurante de Ativo para Inativo e vice-versa"""
         self.ativo = not self.ativo
